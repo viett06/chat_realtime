@@ -1,0 +1,21 @@
+package com.viet.chat_realtime.user;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+    private final UserRepository userRepository;
+    private final UserMapper userMapper;
+
+    public List<UserResponse> findAllUsersExceptSelf(Authentication connectedUser){
+        return userRepository.findAllUsersExceptSelf(connectedUser.getName())
+                .stream()
+                .map(user-> userMapper.toUserResponse(user))
+                .toList();
+    }
+}

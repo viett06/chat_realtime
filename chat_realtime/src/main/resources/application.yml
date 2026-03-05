@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: WhatsApp-Clone-API
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/whatsapp_service
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+
+  flyway:
+    enabled: false
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9099/realms/whatsapp-clone
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 4001
+
+springdoc:
+  default-produces-media-type: application/json
+  api-docs:
+    version: OPENAPI_3_0
+
+application:
+  file:
+    uploads:
+      media-output-path: ./uploads
+
+
